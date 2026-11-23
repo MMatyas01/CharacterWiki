@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             xmlns:models="clr-namespace:CharacterWiki.Models"
+             x:Class="CharacterWiki.Views.CharactersPage"
+             x:DataType="vm:CharactersViewModel"
+             Title="Szereplők">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- Keresőmező -->
+        <SearchBar Grid.Row="0"
+                   Placeholder="Keresés név szerint..."
+                   Text="{Binding SearchText}"
+                   SearchCommand="{Binding SearchCommand}" />
+
+        <!-- Betöltés jelző -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+
+        <!-- Lista -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Characters}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedCharacter}"
+                        IsVisible="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="Nincs még szereplő. Vegyél fel egyet!" 
+                           HorizontalTextAlignment="Center" 
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Character">
+                    <Frame Margin="0,4" Padding="12" CornerRadius="8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Role}" FontSize="13" TextColor="Gray" />
+                            <Label Text="{Binding Description}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

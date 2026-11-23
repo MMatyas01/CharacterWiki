@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             x:Class="CharacterWiki.Views.CharacterDetailPage"
+             x:DataType="vm:CharacterDetailViewModel"
+             Title="Szereplő adatlapja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Név és szerep -->
+            <Label Text="{Binding Character.Name}" FontSize="28" FontAttributes="Bold" />
+            <Label Text="{Binding Character.Role}" FontSize="16" TextColor="Gray" />
+
+            <!-- Könyv adatai -->
+            <Frame Padding="12" CornerRadius="8" HasShadow="False" BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Könyv:" FontAttributes="Bold" FontSize="12" />
+                    <Label Text="{Binding Book.Title}" FontSize="16" />
+                    <Label Text="{Binding Book.Author, StringFormat='Író: {0}'}" FontSize="14" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Leírás -->
+            <Label Text="Leírás" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <Label Text="{Binding Character.Description}" FontSize="15" />
+
+            <!-- Kapcsolatok -->
+            <Label Text="Kapcsolatok" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <CollectionView ItemsSource="{Binding Relations}">
+                <CollectionView.EmptyView>
+                    <Label Text="Nincs felvett kapcsolat." TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" FontSize="15" Margin="0,4" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

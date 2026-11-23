@@ -1,0 +1,17 @@
+# Fordítási melléktermékek (ezek a legfontosabbak!)
+bin/
+obj/
+
+# Visual Studio helyi beállításai
+.vs/
+*.user
+*.suo
+
+# MAUI / Xamarin specifikus csomagok
+*.apk
+*.aab
+*.ipa
+
+# Egyéb ideiglenes fájlok
+*.tmp
+*.log
