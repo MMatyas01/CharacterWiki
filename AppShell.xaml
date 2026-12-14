@@ -1,12 +1,14 @@
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:views="clr-namespace:CharacterWiki.Views"
-       x:Class="CharacterWiki.AppShell"
-       Shell.FlyoutBehavior="Disabled"
-       Title="CharacterWiki">
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CharacterWiki.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:CharacterWiki.Views"
+    Title="CharacterWiki"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="Szereplők"
-        ContentTemplate="{DataTemplate views:CharactersPage}"
-        Route="characters" />
+        Title="Könyvek"
+        ContentTemplate="{DataTemplate views:BooksPage}"
+        Route="BooksPage" />
 </Shell>

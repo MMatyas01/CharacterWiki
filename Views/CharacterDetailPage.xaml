@@ -2,42 +2,119 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             xmlns:models="clr-namespace:CharacterWiki.Models"
              x:Class="CharacterWiki.Views.CharacterDetailPage"
              x:DataType="vm:CharacterDetailViewModel"
-             Title="Szereplő adatlapja">
+             x:Name="DetailPage"
+             Title="{Binding Title}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
+        <VerticalStackLayout Padding="{OnIdiom Phone=16, Tablet=32}"
+                             Spacing="{OnIdiom Phone=16, Tablet=24}">
 
-            <!-- Név és szerep -->
-            <Label Text="{Binding Character.Name}" FontSize="28" FontAttributes="Bold" />
-            <Label Text="{Binding Character.Role}" FontSize="16" TextColor="Gray" />
+            <!-- Név -->
+            <Label Text="{Binding Character.Name}"
+                   FontSize="{OnIdiom Phone=28, Tablet=36}"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
 
-            <!-- Könyv adatai -->
-            <Frame Padding="12" CornerRadius="8" HasShadow="False" BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="Könyv:" FontAttributes="Bold" FontSize="12" />
-                    <Label Text="{Binding Book.Title}" FontSize="16" />
-                    <Label Text="{Binding Book.Author, StringFormat='Író: {0}'}" FontSize="14" />
-                </VerticalStackLayout>
-            </Frame>
+            <!-- Szerep -->
+            <Label Text="{Binding Character.Role}"
+                   FontSize="{OnIdiom Phone=16, Tablet=20}"
+                   FontAttributes="Italic"
+                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray200}}" />
+
+            <!-- Fontosság és megjelenések -->
+            <HorizontalStackLayout Spacing="{OnIdiom Phone=16, Tablet=24}">
+                <Label Text="{Binding Character.ImportanceLevel, StringFormat='Fontosság: {0}/5 ★'}"
+                       FontSize="{OnIdiom Phone=14, Tablet=18}"
+                       TextColor="{AppThemeBinding Light=Gold, Dark=Gold}" />
+                <Label Text="{Binding Character.AppearanceCount, StringFormat='Megjelenések: {0}x'}"
+                       FontSize="{OnIdiom Phone=14, Tablet=18}"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}" />
+            </HorizontalStackLayout>
 
             <!-- Leírás -->
-            <Label Text="Leírás" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
-            <Label Text="{Binding Character.Description}" FontSize="15" />
+            <Label Text="Leírás"
+                   FontAttributes="Bold"
+                   Margin="{OnIdiom Phone='0,8,0,0', Tablet='0,12,0,0'}"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Label Text="{Binding Character.Description}"
+                   FontSize="{OnIdiom Phone=14, Tablet=18}"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
 
-            <!-- Kapcsolatok -->
-            <Label Text="Kapcsolatok" FontAttributes="Bold" FontSize="18" Margin="0,8,0,0" />
+            <!-- Kapcsolatok fejléc -->
+            <Label Text="Kapcsolatok"
+                   FontAttributes="Bold"
+                   Margin="{OnIdiom Phone='0,8,0,0', Tablet='0,12,0,0'}"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <!-- Kapcsolatok listája -->
             <CollectionView ItemsSource="{Binding Relations}">
-                <CollectionView.EmptyView>
-                    <Label Text="Nincs felvett kapcsolat." TextColor="Gray" />
-                </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="x:String">
-                        <Label Text="{Binding .}" FontSize="15" Margin="0,4" />
+                    <DataTemplate x:DataType="models:RelationDisplayItem">
+                        <Border Margin="{OnIdiom Phone='0,4', Tablet='0,8'}"
+                    Padding="{OnIdiom Phone=12, Tablet=18}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRelatedCharacterTapped" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{OnIdiom Phone=8, Tablet=12}">
+                                <VerticalStackLayout Grid.Column="0" Spacing="{OnIdiom Phone=2, Tablet=4}">
+                                    <Label Text="{Binding RelatedCharacterName}"
+                               FontSize="{OnIdiom Phone=15, Tablet=19}"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                    <Label Text="{Binding RelationType}"
+                               FontSize="{OnIdiom Phone=13, Tablet=16}"
+                               FontAttributes="Italic"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray200}}" />
+                                    <Label Text="{Binding Note}"
+                               FontSize="{OnIdiom Phone=12, Tablet=15}"
+                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                            Text="Törlés"
+                            FontSize="{OnIdiom Phone=12, Tablet=15}"
+                            Padding="{OnIdiom Phone='8,4', Tablet='12,6'}"
+                            BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
+                            TextColor="White"
+                            CornerRadius="{OnIdiom Phone=6, Tablet=8}"
+                            VerticalOptions="Center"
+                            Command="{Binding Source={x:Reference DetailPage}, Path=BindingContext.DeleteRelationCommand}"
+                            CommandParameter="{Binding Relation}" />
+                            </Grid>
+                        </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
+            <!-- Kapcsolat hozzáadása gomb -->
+            <Button Text="Kapcsolat hozzáadása"
+                    Command="{Binding AddRelationCommand}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="White"
+                    CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
+
+            <!-- Szerkesztés gomb -->
+            <Button Text="Szerkesztés"
+                    Command="{Binding EditCommand}"
+                    Margin="{OnIdiom Phone='0,20,0,0', Tablet='0,28,0,0'}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="White"
+                    CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
+
+            <!-- Törlés gomb -->
+            <Button Text="Törlés"
+                    Command="{Binding DeleteCommand}"
+                    BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
+                    TextColor="White"
+                    CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
 
         </VerticalStackLayout>
     </ScrollView>

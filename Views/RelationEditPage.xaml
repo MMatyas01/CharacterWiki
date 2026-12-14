@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             x:Class="CharacterWiki.Views.RelationEditPage"
+             x:DataType="vm:RelationEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="Kapcsolt szereplő *"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Picker ItemsSource="{Binding AvailableCharacters}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedCharacter}"
+                    Title="Válassz szereplőt..."
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Label Text="Kapcsolat típusa *"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Entry Text="{Binding RelationType}"
+                   Placeholder="Pl. Barát, Ellenség, Családtag"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Label Text="Megjegyzés"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Editor Text="{Binding Note}"
+                    HeightRequest="100"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Button Text="Mentés"
+                    Command="{Binding SaveCommand}"
+                    Margin="0,20,0,0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -17,11 +17,25 @@ namespace CharacterWiki
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            // Service
             builder.Services.AddSingleton<ICharacterService, JsonCharacterService>();
-            builder.Services.AddTransient<CharactersViewModel>();
-            builder.Services.AddTransient<CharactersPage>();
+
+            // ViewModels
+            builder.Services.AddTransient<BooksViewModel>();
+            builder.Services.AddTransient<BookCharactersViewModel>();
             builder.Services.AddTransient<CharacterDetailViewModel>();
+            builder.Services.AddTransient<CharacterEditViewModel>();
+            builder.Services.AddTransient<RelationEditViewModel>();
+            builder.Services.AddTransient<BookEditViewModel>();
+
+            // Views
+            builder.Services.AddTransient<BooksPage>();
+            builder.Services.AddTransient<BookCharactersPage>();
             builder.Services.AddTransient<CharacterDetailPage>();
+            builder.Services.AddTransient<CharacterEditPage>();
+            builder.Services.AddTransient<RelationEditPage>();
+            builder.Services.AddTransient<BookEditPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

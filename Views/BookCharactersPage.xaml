@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             xmlns:models="clr-namespace:CharacterWiki.Models"
+             x:Class="CharacterWiki.Views.BookCharactersPage"
+             x:DataType="vm:BookCharactersViewModel"
+             Title="Szereplők">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="{OnIdiom Phone='16,16,16,16', Tablet='32,32,32,32'}"
+          RowSpacing="{OnIdiom Phone=12, Tablet=20}">
+
+        <!-- Fejléc: Cím és a + Gomb -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Label Grid.Column="0"
+                   Text="{Binding CurrentBook.Title}"
+                   FontSize="{OnIdiom Phone=22, Tablet=30}"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"
+                   LineBreakMode="TailTruncation"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Button Grid.Column="1"
+                    Text="+"
+                    FontSize="{OnIdiom Phone=20, Tablet=24}"
+                    FontAttributes="Bold"
+                    Padding="{OnIdiom Phone='12,0', Tablet='16,0'}"
+                    MinimumHeightRequest="{OnIdiom Phone=44, Tablet=52}"
+                    MinimumWidthRequest="{OnIdiom Phone=44, Tablet=52}"
+                    CornerRadius="{OnIdiom Phone=22, Tablet=26}"
+                    VerticalOptions="Center"
+                    Clicked="OnAddCharacterClicked" />
+        </Grid>
+
+        <!-- Keresőmező -->
+        <SearchBar Grid.Row="1"
+                   Placeholder="Keresés név, szerep vagy leírás szerint..."
+                   Text="{Binding SearchText}" />
+
+        <!-- Szereplők listája -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Characters}"
+                        Margin="0,4,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Character">
+                    <Frame Margin="{OnIdiom Phone='0,4', Tablet='0,8'}"
+                           Padding="{OnIdiom Phone=16, Tablet=24}"
+                           CornerRadius="{OnIdiom Phone=12, Tablet=16}"
+                           HasShadow="False"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCharacterTapped" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="{OnIdiom Phone=4, Tablet=8}">
+                            <Label Text="{Binding Name}"
+                                   FontSize="{OnIdiom Phone=18, Tablet=24}"
+                                   FontAttributes="Bold"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <Label Text="{Binding Role}"
+                                   FontSize="{OnIdiom Phone=13, Tablet=16}"
+                                   FontAttributes="Italic"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+
+                            <Label Text="{Binding Description}"
+                                   FontSize="{OnIdiom Phone=13, Tablet=16}"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation"
+                                   HeightRequest="{OnIdiom Phone=36, Tablet=48}"
+                                   TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             x:Class="CharacterWiki.Views.BookEditPage"
+             x:DataType="vm:BookEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{OnIdiom Phone=16, Tablet=32}"
+                             Spacing="{OnIdiom Phone=16, Tablet=24}">
+
+            <Label Text="Cím *" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Entry Text="{Binding TitleText}" Placeholder="Pl. A Gyűrűk Ura"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Label Text="Szerző" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Entry Text="{Binding Author}" Placeholder="Pl. J.R.R. Tolkien"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Label Text="Műfaj" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Entry Text="{Binding Genre}" Placeholder="Pl. Fantasy"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Label Text="Kiadás éve" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+            <Entry Text="{Binding YearText}" Placeholder="Pl. 1954"
+                   Keyboard="Numeric"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <Button Text="Mentés"
+                    Command="{Binding SaveCommand}"
+                    Margin="{OnIdiom Phone='0,20,0,0', Tablet='0,28,0,0'}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="White"
+                    CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

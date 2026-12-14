@@ -3,18 +3,32 @@ using System.Runtime.CompilerServices;
 
 namespace CharacterWiki.ViewModels;
 
-public abstract class BaseViewModel : INotifyPropertyChanged
+public class BaseViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
-    protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
+    private string _title = string.Empty;
+    public string Title
     {
-        if (EqualityComparer<T>.Default.Equals(field, value)) return false;
-        field = value;
+        get => _title;
+        set => SetProperty(ref _title, value);
+    }
+
+    protected bool SetProperty<T>(ref T backingStore, T value,
+        [CallerMemberName] string propertyName = "",
+        Action? onChanged = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(backingStore, value))
+            return false;
+
+        backingStore = value;
+        onChanged?.Invoke();
         OnPropertyChanged(propertyName);
         return true;
+    }
+
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

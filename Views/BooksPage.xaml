@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CharacterWiki.ViewModels"
+             xmlns:models="clr-namespace:CharacterWiki.Models"
+             x:Class="CharacterWiki.Views.BooksPage"
+             x:DataType="vm:BooksViewModel"
+             Title="Könyvek">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="{OnIdiom Phone='16,16,16,16', Tablet='32,32,32,32'}"
+          RowSpacing="{OnIdiom Phone=12, Tablet=20}">
+
+        <!-- Keresőmező + Új könyv gomb -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto"
+              ColumnSpacing="{OnIdiom Phone=8, Tablet=16}">
+
+            <SearchBar Grid.Column="0"
+                       Placeholder="Keresés cím vagy szerző szerint..."
+                       Text="{Binding SearchText}" />
+
+            <Button Grid.Column="1"
+                    Text="+"
+                    FontSize="{OnIdiom Phone=20, Tablet=24}"
+                    FontAttributes="Bold"
+                    Padding="{OnIdiom Phone='12,0', Tablet='16,0'}"
+                    MinimumHeightRequest="{OnIdiom Phone=44, Tablet=52}"
+                    MinimumWidthRequest="{OnIdiom Phone=44, Tablet=52}"
+                    CornerRadius="{OnIdiom Phone=22, Tablet=26}"
+                    VerticalOptions="Center"
+                    Clicked="OnAddBookClicked" />
+        </Grid>
+
+        <!-- Könyvek listája -->
+        <!-- Könyvek listája -->
+        <CollectionView Grid.Row="1"
+                ItemsSource="{Binding Books}"
+                Margin="0,4,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Book">
+                    <Border Margin="{OnIdiom Phone='0,4', Tablet='0,8'}"
+                    Padding="{OnIdiom Phone=16, Tablet=24}"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBookTapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="{OnIdiom Phone=4, Tablet=8}">
+                            <Label Text="{Binding Title}"
+                           FontSize="{OnIdiom Phone=18, Tablet=24}"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                            <Label Text="{Binding Author}"
+                           FontSize="{OnIdiom Phone=13, Tablet=16}"
+                           FontAttributes="Italic"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                            <Label Text="{Binding Characters.Count, StringFormat='{0} szereplő'}"
+                           FontSize="{OnIdiom Phone=12, Tablet=14}"
+                           TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

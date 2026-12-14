@@ -2,15 +2,14 @@
 
 namespace CharacterWiki.Views;
 
-public partial class CharactersPage : ContentPage
+public partial class BookEditPage : ContentPage
 {
-    private readonly CharactersViewModel _viewModel;
+    private readonly BookEditViewModel _viewModel;
 
-    public CharactersPage(CharactersViewModel viewModel)
+    public BookEditPage(BookEditViewModel viewModel)
     {
         InitializeComponent();
-        _viewModel = viewModel;
-        BindingContext = viewModel;
+        BindingContext = _viewModel = viewModel;
     }
 
     protected override async void OnAppearing()

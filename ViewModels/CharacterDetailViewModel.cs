@@ -1,32 +1,79 @@
 ﻿using System.Collections.ObjectModel;
+using System.Windows.Input;
 using CharacterWiki.Models;
 using CharacterWiki.Services;
 
 namespace CharacterWiki.ViewModels;
 
-// A QueryProperty teszi lehetővé, hogy a navigációból átadjuk az ID-t (?id=3)
 [QueryProperty(nameof(CharacterId), "id")]
 public class CharacterDetailViewModel : BaseViewModel
 {
     private readonly ICharacterService _service;
-    private int _characterId;
     private Character? _character;
-    private Book? _book;
+    private string _characterId = string.Empty;
 
     public CharacterDetailViewModel(ICharacterService service)
     {
         _service = service;
-        Relations = new ObservableCollection<string>(); // egyelőre szövegként tároljuk a megjelenítéshez
+
+        EditCommand = new Command(async () =>
+        {
+            if (Character != null)
+            {
+                await Shell.Current.GoToAsync($"CharacterEditPage?id={Character.Id}");
+            }
+        });
+
+        DeleteCommand = new Command(async () =>
+        {
+            if (Character == null) return;
+
+            bool confirm = await Shell.Current.DisplayAlert(
+                "Törlés megerősítése",
+                $"Biztosan törölni szeretnéd: {Character.Name}?",
+                "Igen", "Nem");
+
+            if (confirm)
+            {
+                await _service.DeleteCharacterAsync(Character.Id);
+                await Shell.Current.GoToAsync("..");
+            }
+        });
+
+        AddRelationCommand = new Command(async () =>
+        {
+            if (Character != null)
+            {
+                await Shell.Current.GoToAsync($"RelationEditPage?characterId={Character.Id}&bookId={Character.BookId}");
+            }
+        });
+
+        DeleteRelationCommand = new Command<CharacterRelation>(async (relation) =>
+        {
+            if (relation == null) return;
+
+            bool confirm = await Shell.Current.DisplayAlert(
+                "Kapcsolat törlése",
+                "Biztosan törölni szeretnéd ezt a kapcsolatot?",
+                "Igen", "Nem");
+
+            if (confirm)
+            {
+                await _service.DeleteRelationAsync(relation.Id);
+                await LoadRelationsAsync();
+            }
+        });
     }
 
-    public int CharacterId
+    public string CharacterId
     {
         get => _characterId;
         set
         {
-            _characterId = value;
-            // Amikor megkapjuk az ID-t, rögtön betöltünk
-            Task.Run(async () => await LoadAsync());
+            if (SetProperty(ref _characterId, value))
+            {
+                _ = LoadCharacterAsync();
+            }
         }
     }
 
@@ -36,28 +83,41 @@ public class CharacterDetailViewModel : BaseViewModel
         set => SetProperty(ref _character, value);
     }
 
-    public Book? Book
-    {
-        get => _book;
-        set => SetProperty(ref _book, value);
-    }
+    public ObservableCollection<RelationDisplayItem> Relations { get; } = new();
 
-    public ObservableCollection<string> Relations { get; }
+    public ICommand EditCommand { get; }
+    public ICommand DeleteCommand { get; }
+    public ICommand AddRelationCommand { get; }
+    public ICommand DeleteRelationCommand { get; }
 
     public async Task LoadAsync()
     {
-        if (CharacterId <= 0) return;
+        await LoadCharacterAsync();
+    }
 
-        Character = await _service.GetCharacterByIdAsync(CharacterId);
+    private async Task LoadCharacterAsync()
+    {
+        if (int.TryParse(CharacterId, out int id))
+        {
+            Character = await _service.GetCharacterByIdAsync(id);
+            Title = Character?.Name ?? "Szereplő";
+            await LoadRelationsAsync();
+        }
+    }
+
+    private async Task LoadRelationsAsync()
+    {
         if (Character == null) return;
 
-        Book = await _service.GetBookByIdAsync(Character.BookId);
-
-        var rels = await _service.GetRelationsWithDetailsAsync(CharacterId);
+        var relations = await _service.GetRelationsWithDetailsAsync(Character.Id);
         Relations.Clear();
-        foreach (var r in rels)
+        foreach (var (relation, relatedCharacter) in relations)
         {
-            Relations.Add($"{r.Relation.RelationType}: {r.RelatedCharacter.Name} ({r.Relation.Note})");
+            Relations.Add(new RelationDisplayItem
+            {
+                Relation = relation,
+                RelatedCharacter = relatedCharacter
+            });
         }
     }
 }

@@ -52,12 +52,45 @@ public class JsonCharacterService : ICharacterService
         // Ideiglenes mintaadatok, amíg nincs felviteli képernyő
         if (_books.Count == 0)
         {
-            var book = new Book { Id = 1, Title = "A Gyűrűk Ura", Author = "J.R.R. Tolkien", Genre = "Fantasy", Year = 1954 };
-            _books.Add(book);
+            _books.Add(new Book
+            {
+                Id = 1,
+                Title = "A Gyűrűk Ura",
+                Author = "J.R.R. Tolkien",
+                Genre = "Fantasy",
+                Year = 1954
+            });
 
-            _characters.Add(new Character { Id = 1, Name = "Frodo Baggins", Role = "Főszereplő", BookId = 1, Description = "A gyűrű hordozója." });
-            _characters.Add(new Character { Id = 2, Name = "Samwise Gamgee", Role = "Főszereplő", BookId = 1, Description = "Frodo hű társa." });
-            _characters.Add(new Character { Id = 3, Name = "Gollum", Role = "Ellenség", BookId = 1, Description = "A gyűrű megszállottja." });
+            _characters.Add(new Character
+            {
+                Id = 1,
+                Name = "Frodo Baggins",
+                Role = "Főszereplő",
+                BookId = 1,
+                Description = "A gyűrű hordozója.",
+                AppearanceCount = 87,
+                ImportanceLevel = 5
+            });
+            _characters.Add(new Character
+            {
+                Id = 2,
+                Name = "Samwise Gamgee",
+                Role = "Főszereplő",
+                BookId = 1,
+                Description = "Frodo hű társa.",
+                AppearanceCount = 74,
+                ImportanceLevel = 5
+            });
+            _characters.Add(new Character
+            {
+                Id = 3,
+                Name = "Gollum",
+                Role = "Ellenség",
+                BookId = 1,
+                Description = "A gyűrű megszállottja.",
+                AppearanceCount = 42,
+                ImportanceLevel = 4
+            });
 
             await SaveAsync();
         }
@@ -87,6 +120,10 @@ public class JsonCharacterService : ICharacterService
     public async Task<List<Book>> GetBooksAsync()
     {
         await EnsureLoadedAsync();
+        foreach (var b in _books)
+        {
+            b.Characters = _characters.Where(c => c.BookId == b.Id).ToList();
+        }
         return _books.ToList();
     }
 
