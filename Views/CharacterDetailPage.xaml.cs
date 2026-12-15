@@ -19,10 +19,11 @@ public partial class CharacterDetailPage : ContentPage
         await _viewModel.LoadAsync();
     }
 
-    private void OnRelatedCharacterTapped(object sender, TappedEventArgs e)
+    private async void OnRelatedCharacterTapped(object sender, TappedEventArgs e)
     {
         if (sender is Border border && border.BindingContext is RelationDisplayItem item)
         {
+            // Helyben frissítjük a CharacterId-t, nem navigálunk
             if (BindingContext is CharacterDetailViewModel vm)
             {
                 vm.CharacterId = item.RelatedCharacter.Id.ToString();

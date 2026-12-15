@@ -120,17 +120,33 @@ public class JsonCharacterService : ICharacterService
     public async Task<List<Book>> GetBooksAsync()
     {
         await EnsureLoadedAsync();
-        foreach (var b in _books)
+
+        return _books.Select(b => new Book
         {
-            b.Characters = _characters.Where(c => c.BookId == b.Id).ToList();
-        }
-        return _books.ToList();
+            Id = b.Id,
+            Title = b.Title,
+            Author = b.Author,
+            Genre = b.Genre,
+            Year = b.Year,
+            Characters = _characters.Where(c => c.BookId == b.Id).ToList()
+        }).ToList();
     }
 
     public async Task<Book?> GetBookByIdAsync(int id)
     {
         await EnsureLoadedAsync();
-        return _books.FirstOrDefault(b => b.Id == id);
+        var b = _books.FirstOrDefault(x => x.Id == id);
+        if (b == null) return null;
+
+        return new Book
+        {
+            Id = b.Id,
+            Title = b.Title,
+            Author = b.Author,
+            Genre = b.Genre,
+            Year = b.Year,
+            Characters = _characters.Where(c => c.BookId == b.Id).ToList()
+        };
     }
 
     public async Task AddBookAsync(Book book)
@@ -238,7 +254,6 @@ public class JsonCharacterService : ICharacterService
     {
         await EnsureLoadedAsync();
 
-        // LINQ: összekapcsoljuk a kapcsolatot a másik szereplő adataival
         var result = _relations
             .Where(r => r.CharacterId == characterId)
             .Join(_characters,

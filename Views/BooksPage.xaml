@@ -32,17 +32,16 @@
         </Grid>
 
         <!-- Könyvek listája -->
-        <!-- Könyvek listája -->
         <CollectionView Grid.Row="1"
-                ItemsSource="{Binding Books}"
-                Margin="0,4,0,0">
+                        ItemsSource="{Binding Books}"
+                        Margin="0,4,0,0">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Book">
                     <Border Margin="{OnIdiom Phone='0,4', Tablet='0,8'}"
-                    Padding="{OnIdiom Phone=16, Tablet=24}"
-                    StrokeShape="RoundRectangle 12"
-                    StrokeThickness="0"
-                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                            Padding="{OnIdiom Phone=16, Tablet=24}"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnBookTapped" />
@@ -50,20 +49,45 @@
 
                         <VerticalStackLayout Spacing="{OnIdiom Phone=4, Tablet=8}">
                             <Label Text="{Binding Title}"
-                           FontSize="{OnIdiom Phone=18, Tablet=24}"
-                           FontAttributes="Bold"
-                           TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                   FontSize="{OnIdiom Phone=18, Tablet=24}"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
                             <Label Text="{Binding Author}"
-                           FontSize="{OnIdiom Phone=13, Tablet=16}"
-                           FontAttributes="Italic"
-                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                   FontSize="{OnIdiom Phone=13, Tablet=16}"
+                                   FontAttributes="Italic"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+
+                            <HorizontalStackLayout Spacing="{OnIdiom Phone=8, Tablet=12}">
+                                <Label Text="{Binding Genre}"
+                                       FontSize="{OnIdiom Phone=12, Tablet=14}"
+                                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                <Label Text="•"
+                                       FontSize="{OnIdiom Phone=12, Tablet=14}"
+                                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                <Label Text="{Binding Year}"
+                                       FontSize="{OnIdiom Phone=12, Tablet=14}"
+                                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                            </HorizontalStackLayout>
+
                             <Label Text="{Binding Characters.Count, StringFormat='{0} szereplő'}"
-                           FontSize="{OnIdiom Phone=12, Tablet=14}"
-                           TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                                   FontSize="{OnIdiom Phone=12, Tablet=14}"
+                                   TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- Üres állapot -->
+        <Label Grid.Row="1"
+               Text="Nincs még könyv. Kattints a + gombra az első könyv hozzáadásához!"
+               IsVisible="{Binding IsEmpty}"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HorizontalTextAlignment="Center"
+               FontSize="{OnIdiom Phone=15, Tablet=18}"
+               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+               Margin="0,40,0,0" />
     </Grid>
 </ContentPage>

@@ -38,6 +38,13 @@
                     TextColor="White"
                     CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
 
+            <Button Text="Törlés"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsEditMode}"
+                    BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
+                    TextColor="White"
+                    CornerRadius="{OnIdiom Phone=8, Tablet=12}" />
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

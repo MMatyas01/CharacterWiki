@@ -11,6 +11,7 @@ public class CharacterDetailViewModel : BaseViewModel
     private readonly ICharacterService _service;
     private Character? _character;
     private string _characterId = string.Empty;
+    private List<RelationDisplayItem> _allRelations = new();
 
     public CharacterDetailViewModel(ICharacterService service)
     {
@@ -85,6 +86,17 @@ public class CharacterDetailViewModel : BaseViewModel
 
     public ObservableCollection<RelationDisplayItem> Relations { get; } = new();
 
+    private string _relationSearchText = string.Empty;
+    public string RelationSearchText
+    {
+        get => _relationSearchText;
+        set
+        {
+            if (SetProperty(ref _relationSearchText, value))
+                ApplyRelationsFilter();
+        }
+    }
+
     public ICommand EditCommand { get; }
     public ICommand DeleteCommand { get; }
     public ICommand AddRelationCommand { get; }
@@ -99,7 +111,9 @@ public class CharacterDetailViewModel : BaseViewModel
     {
         if (int.TryParse(CharacterId, out int id))
         {
-            Character = await _service.GetCharacterByIdAsync(id);
+            Character = null;
+            var loaded = await _service.GetCharacterByIdAsync(id);
+            Character = loaded;
             Title = Character?.Name ?? "Szereplő";
             await LoadRelationsAsync();
         }
@@ -110,14 +124,45 @@ public class CharacterDetailViewModel : BaseViewModel
         if (Character == null) return;
 
         var relations = await _service.GetRelationsWithDetailsAsync(Character.Id);
-        Relations.Clear();
+        _allRelations.Clear();
         foreach (var (relation, relatedCharacter) in relations)
         {
-            Relations.Add(new RelationDisplayItem
+            _allRelations.Add(new RelationDisplayItem
             {
                 Relation = relation,
                 RelatedCharacter = relatedCharacter
             });
         }
+        ApplyRelationsFilter();
+    }
+
+    private void ApplyRelationsFilter()
+    {
+        IEnumerable<RelationDisplayItem> filtered;
+
+        if (string.IsNullOrWhiteSpace(RelationSearchText))
+        {
+            filtered = _allRelations;
+        }
+        else
+        {
+            var search = RelationSearchText.Trim();
+            filtered = _allRelations.Where(r =>
+                (r.RelatedCharacterName?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (r.RelationType?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (r.Note?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+
+        Relations.Clear();
+        foreach (var r in filtered)
+            Relations.Add(r);
+        HasNoRelations = Relations.Count == 0;
+    }
+
+    private bool _hasNoRelations;
+    public bool HasNoRelations
+    {
+        get => _hasNoRelations;
+        set => SetProperty(ref _hasNoRelations, value);
     }
 }

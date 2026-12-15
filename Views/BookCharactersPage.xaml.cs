@@ -34,4 +34,11 @@ public partial class BookCharactersPage : ContentPage
             await Shell.Current.GoToAsync($"CharacterDetailPage?id={character.Id}");
         }
     }
+    private async void OnEditBookClicked(object sender, EventArgs e)
+    {
+        if (_viewModel.BookId > 0)
+        {
+            await Shell.Current.GoToAsync($"BookEditPage?id={_viewModel.BookId}");
+        }
+    }
 }

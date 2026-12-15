@@ -39,13 +39,22 @@ public class BookEditViewModel : BaseViewModel
         set => SetProperty(ref _yearText, value);
     }
 
+    private bool _isEditMode;
+    public bool IsEditMode
+    {
+        get => _isEditMode;
+        set => SetProperty(ref _isEditMode, value);
+    }
+
     public ICommand SaveCommand { get; }
+    public ICommand DeleteCommand { get; }
 
     public BookEditViewModel(ICharacterService service)
     {
         _service = service;
         Title = "Új könyv";
         SaveCommand = new Command(async () => await SaveAsync());
+        DeleteCommand = new Command(async () => await DeleteAsync());
     }
 
     public async Task LoadAsync()
@@ -60,6 +69,7 @@ public class BookEditViewModel : BaseViewModel
                 Genre = existing.Genre;
                 YearText = existing.Year.ToString();
                 Title = "Könyv szerkesztése";
+                IsEditMode = true;
             }
         }
     }
@@ -72,7 +82,23 @@ public class BookEditViewModel : BaseViewModel
             return;
         }
 
-        int.TryParse(YearText, out int year);
+        if (TitleText.Length > 100)
+        {
+            await Shell.Current.DisplayAlert("Hiba", "A cím legfeljebb 100 karakter lehet!", "OK");
+            return;
+        }
+
+        if (Author.Length > 100)
+        {
+            await Shell.Current.DisplayAlert("Hiba", "A szerző legfeljebb 100 karakter lehet!", "OK");
+            return;
+        }
+
+        if (!int.TryParse(YearText, out int year) || year < 1900 || year > 2100)
+        {
+            await Shell.Current.DisplayAlert("Hiba", "A kiadás évének 1900 és 2100 között kell lennie!", "OK");
+            return;
+        }
 
         if (!string.IsNullOrEmpty(BookId) && int.TryParse(BookId, out int id))
         {
@@ -99,5 +125,23 @@ public class BookEditViewModel : BaseViewModel
         }
 
         await Shell.Current.GoToAsync("..");
+        await Shell.Current.GoToAsync("..");
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (string.IsNullOrEmpty(BookId) || !int.TryParse(BookId, out int id)) return;
+
+        bool confirm = await Shell.Current.DisplayAlert(
+            "Törlés megerősítése",
+            "Biztosan törölni szeretnéd ezt a könyvet? A hozzá tartozó szereplők is törlődnek!",
+            "Igen", "Nem");
+
+        if (confirm)
+        {
+            await _service.DeleteBookAsync(id);
+            await Shell.Current.GoToAsync("..");
+            await Shell.Current.GoToAsync("..");
+        }
     }
 }

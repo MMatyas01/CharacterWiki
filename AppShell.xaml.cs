@@ -13,6 +13,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("CharacterDetailPage", typeof(CharacterDetailPage));
         Routing.RegisterRoute("RelationEditPage", typeof(RelationEditPage));
         Routing.RegisterRoute("BookEditPage", typeof(BookEditPage));
+        Routing.RegisterRoute("SettingsPage", typeof(SettingsPage));
 
     }
 }

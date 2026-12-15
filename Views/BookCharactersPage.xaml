@@ -7,12 +7,12 @@
              x:DataType="vm:BookCharactersViewModel"
              Title="Szereplők">
 
-    <Grid RowDefinitions="Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
           Padding="{OnIdiom Phone='16,16,16,16', Tablet='32,32,32,32'}"
           RowSpacing="{OnIdiom Phone=12, Tablet=20}">
 
-        <!-- Fejléc: Cím és a + Gomb -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <!-- Fejléc: Cím, Szerkesztés és + Gomb -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
             <Label Grid.Column="0"
                    Text="{Binding CurrentBook.Title}"
                    FontSize="{OnIdiom Phone=22, Tablet=30}"
@@ -22,6 +22,18 @@
                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
 
             <Button Grid.Column="1"
+                    Text="✎"
+                    FontSize="{OnIdiom Phone=18, Tablet=22}"
+                    Padding="{OnIdiom Phone='10,0', Tablet='12,0'}"
+                    MinimumHeightRequest="{OnIdiom Phone=44, Tablet=52}"
+                    MinimumWidthRequest="{OnIdiom Phone=44, Tablet=52}"
+                    CornerRadius="{OnIdiom Phone=22, Tablet=26}"
+                    VerticalOptions="Center"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray700}}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    Clicked="OnEditBookClicked" />
+
+            <Button Grid.Column="2"
                     Text="+"
                     FontSize="{OnIdiom Phone=20, Tablet=24}"
                     FontAttributes="Bold"
@@ -38,8 +50,42 @@
                    Placeholder="Keresés név, szerep vagy leírás szerint..."
                    Text="{Binding SearchText}" />
 
+        <!-- Statisztika panel -->
+        <Border Grid.Row="2"
+                Padding="{OnIdiom Phone=12, Tablet=16}"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+            <VerticalStackLayout Spacing="{OnIdiom Phone=4, Tablet=8}">
+                <Label Text="Statisztika"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                <Label Text="{Binding CharacterCount, StringFormat='Szereplők száma: {0}'}"
+                       FontSize="{OnIdiom Phone=13, Tablet=16}"
+                       TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                <Label Text="{Binding AverageImportance, StringFormat='Átlagos fontosság: {0:F1}/5 ★'}"
+                       FontSize="{OnIdiom Phone=13, Tablet=16}"
+                       TextColor="{AppThemeBinding Light=Gold, Dark=Gold}" />
+                <Label Text="{Binding TotalAppearances, StringFormat='Összes megjelenés: {0}x'}"
+                       FontSize="{OnIdiom Phone=13, Tablet=16}"
+                       TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                <Label Text="{Binding MostImportantCharacter, StringFormat='Legfontosabb: {0}'}"
+                       FontSize="{OnIdiom Phone=13, Tablet=16}"
+                       TextColor="{AppThemeBinding Light=DarkGray, Dark=LightGray}" />
+                <CollectionView ItemsSource="{Binding RoleStats}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}"
+                                   FontSize="{OnIdiom Phone=12, Tablet=14}"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
         <!-- Szereplők listája -->
-        <CollectionView Grid.Row="2"
+        <CollectionView Grid.Row="3"
                         ItemsSource="{Binding Characters}"
                         Margin="0,4,0,0">
             <CollectionView.ItemTemplate>
@@ -79,5 +125,16 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- Üres állapot -->
+        <Label Grid.Row="3"
+               Text="Nincs még szereplő ebben a könyvben. Kattints a + gombra!"
+               IsVisible="{Binding IsEmpty}"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HorizontalTextAlignment="Center"
+               FontSize="{OnIdiom Phone=15, Tablet=18}"
+               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+               Margin="0,40,0,0" />
     </Grid>
 </ContentPage>

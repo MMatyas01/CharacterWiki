@@ -5,10 +5,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:CharacterWiki.Views"
     Title="CharacterWiki"
-    FlyoutBehavior="Disabled">
+    FlyoutBehavior="Flyout">
 
     <ShellContent
         Title="Könyvek"
         ContentTemplate="{DataTemplate views:BooksPage}"
         Route="BooksPage" />
+
+    <ShellContent
+        Title="Beállítások"
+        ContentTemplate="{DataTemplate views:SettingsPage}"
+        Route="SettingsPage" />
 </Shell>

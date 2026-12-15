@@ -43,6 +43,7 @@ public class BooksViewModel : BaseViewModel
         {
             _allBooks = await _service.GetBooksAsync();
             ApplyFilter();
+            IsEmpty = Books.Count == 0;
         }
         finally
         {
@@ -69,5 +70,13 @@ public class BooksViewModel : BaseViewModel
         Books.Clear();
         foreach (var b in filtered)
             Books.Add(b);
+        IsEmpty = Books.Count == 0;
+    }
+
+    private bool _isEmpty;
+    public bool IsEmpty
+    {
+        get => _isEmpty;
+        set => SetProperty(ref _isEmpty, value);
     }
 }

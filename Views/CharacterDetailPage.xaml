@@ -49,15 +49,19 @@
                    Margin="{OnIdiom Phone='0,8,0,0', Tablet='0,12,0,0'}"
                    TextColor="{AppThemeBinding Light=Black, Dark=White}" />
 
+            <!-- Keresőmező a kapcsolatokhoz -->
+            <SearchBar Placeholder="Keresés kapcsolat neve, típusa vagy megjegyzése szerint..."
+                       Text="{Binding RelationSearchText}" />
+
             <!-- Kapcsolatok listája -->
             <CollectionView ItemsSource="{Binding Relations}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:RelationDisplayItem">
                         <Border Margin="{OnIdiom Phone='0,4', Tablet='0,8'}"
-                    Padding="{OnIdiom Phone=12, Tablet=18}"
-                    StrokeShape="RoundRectangle 8"
-                    StrokeThickness="0"
-                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                                Padding="{OnIdiom Phone=12, Tablet=18}"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
 
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnRelatedCharacterTapped" />
@@ -66,33 +70,42 @@
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{OnIdiom Phone=8, Tablet=12}">
                                 <VerticalStackLayout Grid.Column="0" Spacing="{OnIdiom Phone=2, Tablet=4}">
                                     <Label Text="{Binding RelatedCharacterName}"
-                               FontSize="{OnIdiom Phone=15, Tablet=19}"
-                               FontAttributes="Bold"
-                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                           FontSize="{OnIdiom Phone=15, Tablet=19}"
+                                           FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=Black, Dark=White}" />
                                     <Label Text="{Binding RelationType}"
-                               FontSize="{OnIdiom Phone=13, Tablet=16}"
-                               FontAttributes="Italic"
-                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray200}}" />
+                                           FontSize="{OnIdiom Phone=13, Tablet=16}"
+                                           FontAttributes="Italic"
+                                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray200}}" />
                                     <Label Text="{Binding Note}"
-                               FontSize="{OnIdiom Phone=12, Tablet=15}"
-                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                           FontSize="{OnIdiom Phone=12, Tablet=15}"
+                                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
                                 </VerticalStackLayout>
 
                                 <Button Grid.Column="1"
-                            Text="Törlés"
-                            FontSize="{OnIdiom Phone=12, Tablet=15}"
-                            Padding="{OnIdiom Phone='8,4', Tablet='12,6'}"
-                            BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
-                            TextColor="White"
-                            CornerRadius="{OnIdiom Phone=6, Tablet=8}"
-                            VerticalOptions="Center"
-                            Command="{Binding Source={x:Reference DetailPage}, Path=BindingContext.DeleteRelationCommand}"
-                            CommandParameter="{Binding Relation}" />
+                                        Text="Törlés"
+                                        FontSize="{OnIdiom Phone=12, Tablet=15}"
+                                        Padding="{OnIdiom Phone='8,4', Tablet='12,6'}"
+                                        BackgroundColor="{AppThemeBinding Light=Red, Dark=DarkRed}"
+                                        TextColor="White"
+                                        CornerRadius="{OnIdiom Phone=6, Tablet=8}"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={x:Reference DetailPage}, Path=BindingContext.DeleteRelationCommand}"
+                                        CommandParameter="{Binding Relation}" />
                             </Grid>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
+            <!-- Üres állapot a kapcsolatokhoz -->
+            <Label Text="Nincs még kapcsolat. Kattints a 'Kapcsolat hozzáadása' gombra!"
+                   IsVisible="{Binding HasNoRelations}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   FontSize="{OnIdiom Phone=14, Tablet=16}"
+                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                   Margin="0,8,0,8" />
 
             <!-- Kapcsolat hozzáadása gomb -->
             <Button Text="Kapcsolat hozzáadása"

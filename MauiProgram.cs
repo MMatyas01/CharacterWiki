@@ -20,6 +20,7 @@ namespace CharacterWiki
 
             // Service
             builder.Services.AddSingleton<ICharacterService, JsonCharacterService>();
+            builder.Services.AddSingleton<ISettingsService, SettingsService>();
 
             // ViewModels
             builder.Services.AddTransient<BooksViewModel>();
@@ -28,6 +29,7 @@ namespace CharacterWiki
             builder.Services.AddTransient<CharacterEditViewModel>();
             builder.Services.AddTransient<RelationEditViewModel>();
             builder.Services.AddTransient<BookEditViewModel>();
+            builder.Services.AddTransient<SettingsViewModel>();
 
             // Views
             builder.Services.AddTransient<BooksPage>();
@@ -36,6 +38,7 @@ namespace CharacterWiki
             builder.Services.AddTransient<CharacterEditPage>();
             builder.Services.AddTransient<RelationEditPage>();
             builder.Services.AddTransient<BookEditPage>();
+            builder.Services.AddTransient<SettingsPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

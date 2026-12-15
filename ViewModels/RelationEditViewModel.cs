@@ -71,6 +71,18 @@ public class RelationEditViewModel : BaseViewModel
             return;
         }
 
+        if (RelationType.Length > 50)
+        {
+            await Shell.Current.DisplayAlert("Hiba", "A kapcsolat típusa legfeljebb 50 karakter lehet!", "OK");
+            return;
+        }
+
+        if (Note.Length > 300)
+        {
+            await Shell.Current.DisplayAlert("Hiba", "A megjegyzés legfeljebb 300 karakter lehet!", "OK");
+            return;
+        }
+
         if (int.TryParse(CharacterId, out int charId))
         {
             var relation = new CharacterRelation
